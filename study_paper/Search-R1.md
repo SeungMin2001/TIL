@@ -1,5 +1,7 @@
-![Search-R1 논문 표지](../assets/search-r1-cover.png)
-### Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning
+<h3 align="center">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning</h3>
+<p align="center">
+  <img src="https://github.com/SeungMin2001/TIL/blob/main/study_paper/assets/study_paper/assets/Search-R1_images2" width="70%">
+</p><br>
 
 ### Abstract
 llm이 추론할때 search engines을 사용하는 능력은 suboptimal 하다. -> 현재 llm은 검색기 잘 못쓴다고 깜 <br>
