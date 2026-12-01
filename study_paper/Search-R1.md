@@ -1,4 +1,3 @@
-<h3 align="center">Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning</h3>
 <p align="center">
   <img src="https://github.com/SeungMin2001/TIL/blob/main/study_paper/assets/study_paper/assets/Search-R1_images2" width="70%">
 </p><br>
