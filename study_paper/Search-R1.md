@@ -9,7 +9,7 @@ llm이 추론할때 search engines을 사용하는 능력은 suboptimal 하다. 
 그랬더니 qwen 2.5 -3b, 7b로 실험해보니 성능 이빠이 늘었음 <br>
 
 ### introduction
-llm은 짱이야, 복잡한 추론을 해야하는 challengs와 최신정보와 외부소스 잘 가져와야한다는 challenges를 encounter했어 여기서 RAG가 등장해 등등<br>
+llm은 짱이야, 복잡한 추론을 해야하는 challenges와 최신정보와 외부소스 잘 가져와야한다는 challenges를 encounter했어 여기서 RAG가 등장해 등등<br>
 뻔한얘기 주르륵<br>
 training 할때 검색기랑 잘 interact 해야해. <br>
 openAI o1, DeepSeek-R1 등 RL 나오고 나서 3개의 key challenges가 생김.<br>
