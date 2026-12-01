@@ -1,3 +1,4 @@
+![Search-R1 논문 표지](../assets/search-r1-cover.png)
 ### Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning
 
 ### Abstract
