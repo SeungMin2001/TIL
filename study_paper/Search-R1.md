@@ -36,6 +36,7 @@ minimal이라고 표현하는거 보면 비용, 구현난이도 측면에서 더
 
 
 ```math
+\Huge
 \max_{\pi_{\theta}}
 \mathbb{E}_{x \sim \mathcal{D},\, y \sim \pi_{\theta}(\cdot \mid x;\mathcal{R})}
 [r_{\phi}(x,y)]
