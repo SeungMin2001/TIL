@@ -16,12 +16,9 @@ llm은 짱이야, 복잡한 추론을 해야하는 challenges와 최신정보와
 뻔한얘기 주르륵<br>
 training 할때 검색기랑 잘 interact 해야해. <br>
 openAI o1, DeepSeek-R1 등 RL 나오고 나서 3개의 key challenges가 생김.<br>
-1번은 RL Framework and Stability임 <br>
-2번은 Multi-Turn Interleaved Reasoning and Search임<br>
-3번은 Reword Desing임<br><br>
-(메이비 1번이 마스킹, 2번이 다단계추론, 3번이 결과기반 보상함수로 연결되겠군)<br><br>
-우리는 이 문제를 해결하기 위해 Search R1 만들었다.<br>
-위의 3개의 key challenges를 우린 이렇게 접근했어 <br>
+1번은 RL Framework and Stability임, 2번은 Multi-Turn Interleaved Reasoning and Search임<br>
+3번은 Reword Desing임, (메이비 1번이 마스킹, 2번이 다단계추론, 3번이 결과기반 보상함수로 연결되겠군)<br>
+우리는 이 문제를 해결하기 위해 Search R1 만들었다. 위의 3개의 key challenges를 우린 이렇게 접근했어 <br>
 1번은 RL도중 검색기를 환경의 일부로 구성하여 검색기와의 상호작용 stability를 챙겼고, <br>
 검색과 llm 토큰생성을 번갈아가면서 하도록 샘플링했고, <br>
 PPO, GRPO에 대한 결과들 다 포함했고, 검색된 토큰에 대해 마스킹 적용해서 stable 최적화했어<br>
@@ -34,7 +31,9 @@ minimal이라고 표현하는거 보면 비용, 구현난이도 측면에서 더
 
 ### Search-R1
 
-
+우린 디테일한 디자인을 제시한다. 훈련을 위한, Search-R1의<br>
+총 4가지로 나누는데, 먼저 1번, search engine을 활용하기 위한 확장된 RL부터 ㄱㄱ <br>
+아래는 1번에 해당하는 수식 <br>
 ```math
 \Huge
 \max_{\pi_{\theta}}
