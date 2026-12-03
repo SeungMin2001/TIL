@@ -35,7 +35,15 @@ minimal이라고 표현하는거 보면 비용, 구현난이도 측면에서 더
 ### Search-R1
 
 
-
+```math
+\max_{\pi_{\theta}}
+\mathbb{E}_{x \sim \mathcal{D},\, y \sim \pi_{\theta}(\cdot \mid x;\mathcal{R})}
+[r_{\phi}(x,y)]
+-\beta \mathbb{D}_{\mathrm{KL}}
+[\pi_{\theta}(y \mid x;\mathcal{R})
+\Vert
+\pi_{\mathrm{ref}}(y \mid x;\mathcal{R})]
+```
 
 
 
