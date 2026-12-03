@@ -25,6 +25,17 @@ openAI o1, DeepSeek-R1 등 RL 나오고 나서 3개의 key challenges가 생김.
 1번은 RL도중 검색기를 환경의 일부로 구성하여 검색기와의 상호작용 stability를 챙겼고, <br>
 검색과 llm 토큰생성을 번갈아가면서 하도록 샘플링했고, <br>
 PPO, GRPO에 대한 결과들 다 포함했고, 검색된 토큰에 대해 마스킹 적용해서 stable 최적화했어<br>
+2번은 search calls를 invoking할때 <search> and </search> 이런 토큰을 만나면 트리거되도록 해서 invoking하는 식으로 설계됨. <br>
+search 뿐만 아니라 <information>, <think>, <answer> 등 다양한 토큰이 존재.<br>
+즉 이러한 토큰로 트리거되는걸 이용하여 iterative하는 의사결정을 할수 있게 했다.-> multi-turn <br> 
+3번은 단순한 결과기반 보상함수를 선택하고 복잡한 과정기반 보상함수를 피했다라고 말함.<br>
+(과정기반 보상함수의 구현이 어려워서 피한건지, 성능이 더 안나와서 피한건지 궁금...)<br>
+minimal이라고 표현하는거 보면 비용, 구현난이도 측면에서 더 효과적이였다고 이해하는게 맞는듯..<br>
+
+### Search-R1
+
+
+
 
 
 
