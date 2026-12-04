@@ -56,7 +56,7 @@ search-R1에서, 롤아웃은 llm이 만든 토큰 + 외부에서 검색된 토�
 검색된 토큰도 optimization에 쓰면 의도하지 않은 학습결과 나올수 있다. -> 쓰지 마라라고 말하는듯.<br>
 그래서 이 retrieved token에 maks 씌워서 optimization에 안쓰이도록 하겠다 이말이구만.<br>
 그래서 llm이 gen한 token만 쓰고 retrieved token은 excluding 한다라고 말함.<br>
-다음 이 논문에서 핵심으로 사용한 PPO와 GRPO의 수식을 설명함. 먼저 PPO수식임 <br>
+다음 이 논문에서 핵심으로 사용한 PPO와 GRPO를 활용한 목적함수 수식을 설명함. 먼저 PPO임 <br><br>
 
 
 ```math
@@ -76,6 +76,7 @@ search-R1에서, 롤아웃은 llm이 만든 토큰 + 외부에서 검색된 토�
 \right)
 \right]
 ```
+<br>
 
 
 
