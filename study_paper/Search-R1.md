@@ -34,6 +34,7 @@ minimal이라고 표현하는거 보면 비용, 구현난이도 측면에서 더
 우린 디테일한 디자인을 제시한다. 훈련을 위한, Search-R1의<br>
 총 4가지로 나누는데, 먼저 1번, search engine을 활용하기 위한 확장된 RL부터 ㄱㄱ <br>
 아래는 1번에 해당하는 수식 <br>
+
 ```math
 \Huge
 \max_{\pi_{\theta}}
@@ -44,6 +45,38 @@ minimal이라고 표현하는거 보면 비용, 구현난이도 측면에서 더
 \Vert
 \pi_{\mathrm{ref}}(y \mid x;\mathcal{R})]
 ```
+<br>
+이 1번수식은 기존 RL 수식과 매우 비슷함. 다른점이라 하면 기존 policy llm 조건부확률 때릴때 x가 아닌 x;R이라는점.<br>
+다른 KL분산을 빼주는거나 보상함수 넣어주는건 기존 RL과 동일함<br>
+결론적으로 그냥 검색기와의 상호작용을 하면서 학습하겠다라는걸 강조한 수식<br>
+그다음 PPO vs GRPO 매커니즘 비교 figure 나오는데 논문에서는 두개 다 실험하고 결과 기록함.<br>
+그리고 이번 논문은 PPO,GRPO기반으로 접근법 만들었다고 말함. build upon PPO,GRPO <br> 
+다음으로 loss masking for retrieved tokens임<br>
+search-R1에서, 롤아웃은 llm이 만든 토큰 + 외부에서 검색된 토큰으로 구성된다<br>
+검색된 토큰도 optimization에 쓰면 의도하지 않은 학습결과 나올수 있다. -> 쓰지 마라라고 말하는듯.<br>
+그래서 이 retrieved token에 maks 씌워서 optimization에 안쓰이도록 하겠다 이말이구만.<br>
+그래서 llm이 gen한 token만 쓰고 retrieved token은 excluding 한다라고 말함.<br>
+다음 이 논문에서 핵심으로 사용한 PPO와 GRPO의 수식을 설명함. 먼저 PPO수식임 <br>
+
+
+```math
+\mathcal{J}_{PPO}(\theta)=
+\mathbb{E}_{x\sim\mathcal{D},\,y\sim\pi_{\text{old}}(\cdot|x;\mathcal{R})}
+\left[
+\frac{1}{\sum_{t=1}^{|y|}I(y_t)}
+\sum_{t=1:I(y_t)=1}^{|y|}
+\min\left(
+\frac{\pi_\theta(y_t|x,y_{<t};\mathcal{R})}
+{\pi_{\text{old}}(y_t|x,y_{<t};\mathcal{R})}A_t,
+\text{clip}\left(
+\frac{\pi_\theta(y_t|x,y_{<t};\mathcal{R})}
+{\pi_{\text{old}}(y_t|x,y_{<t};\mathcal{R})},
+1-\epsilon,1+\epsilon
+\right)A_t
+\right)
+\right]
+```
+
 
 
 
