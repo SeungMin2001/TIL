@@ -60,23 +60,21 @@ search-R1에서, 롤아웃은 llm이 만든 토큰 + 외부에서 검색된 토�
 
 
 ```math
-\begin{aligned}
-\mathcal{J}_{PPO}(\theta)
-&= \mathbb{E}_{x\sim\mathcal{D},\,y\sim\pi_{\text{old}}(\cdot\mid x;\mathcal{R})} \\
-&\Bigg[
-\frac{1}{\sum_{t=1}^{\lvert y\rvert}I(y_t)}
-\sum_{t=1:I(y_t)=1}^{\lvert y\rvert} \\
-&\quad \min\Bigg(
-\frac{\pi_\theta(y_t\mid x,y_{<t};\mathcal{R})}
-{\pi_{\text{old}}(y_t\mid x,y_{<t};\mathcal{R})}A_t, \\
-&\quad \text{clip}\Bigg(
-\frac{\pi_\theta(y_t\mid x,y_{<t};\mathcal{R})}
-{\pi_{\text{old}}(y_t\mid x,y_{<t};\mathcal{R})},
+\mathcal{J}_{PPO}(\theta)=
+\mathbb{E}_{x \sim \mathcal{D},\, y \sim \pi_{\mathrm{old}}(\cdot \mid x;\mathcal{R})}
+\left[
+\frac{1}{\sum_{t=1}^{|y|}I(y_t)}
+\sum_{t=1:I(y_t)=1}^{|y|}
+\min\left(
+\frac{\pi_{\theta}(y_t \mid x,y_{\lt t};\mathcal{R})}
+{\pi_{\mathrm{old}}(y_t \mid x,y_{\lt t};\mathcal{R})}A_t,
+\mathrm{clip}\left(
+\frac{\pi_{\theta}(y_t \mid x,y_{\lt t};\mathcal{R})}
+{\pi_{\mathrm{old}}(y_t \mid x,y_{\lt t};\mathcal{R})},
 1-\epsilon,1+\epsilon
-\Bigg)A_t
-\Bigg)
-\Bigg]
-\end{aligned}
+\right)A_t
+\right)
+\right]
 ```
 
 
