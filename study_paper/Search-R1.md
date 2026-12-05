@@ -78,6 +78,56 @@ search-R1에서, 롤아웃은 llm이 만든 토큰 + 외부에서 검색된 토�
 ```
 <br>
 
+파이세타, 파이old => 둘다 policy model인데 차이는 current, previous임. <br>
+I(yt)는 token loss masking operation이다. such taht llm이 gen한 toekn이면 1, retrieved token이면 0<br>
+엡실론 항은 클리핑 해주는 애임. 즉 상한, 하한 정해줌으로써 stabilize training을 해준다<br>
+A 얘는 GAE사용하여 계산되고 이 GAE는 future rewards, learned value function 기반으로 되있다잉<br>
+파이세타를 파이old로 나눠준 저 생성확률 비율값, 그리고 각 토큰마다 advantage estimate한 추정값, 상한,하한을 만들어주는 엡실론값으로 기대값을 만드는데,<br>
+매커니즘은 기대값은 이전모델과 한번이상 역전파한 모델의 생성확률 비율값,1-엡실론, 1+엡실론중 하나가 결정됨.<br>
+즉 생성확률 비율값*A로 구하고 토큰개수만큼 나눠줘도 되지만 과도한 학습을 방지하기위해 엡실론으로 상한,하한을 만들어줌으로써 학습범위를 제안한 모습.<br>
+다음은 GRPO임, (PPO, GRPO 둘다 실험했고 유의미한 결과가 나왔기 때문에 두개 다 다뤄줘야함)<br><br>
+
+```math
+\mathcal{J}_{GRPO}(\theta)=
+\mathbb{E}_{x\sim\mathcal{D},\{y_i\}_{i=1}^{G}\sim\pi_{\mathrm{old}}(\cdot\mid x;\mathcal{R})}
+\left[
+\frac{1}{G}\sum_{i=1}^{G}
+\frac{1}{\sum_{t=1}^{|y_i|}I(y_{i,t})}
+\sum_{t=1:I(y_{i,t})=1}^{|y_i|}
+\min\left(
+\frac{\pi_{\theta}(y_{i,t}\mid x,y_{i,\lt t};\mathcal{R})}
+{\pi_{\mathrm{old}}(y_{i,t}\mid x,y_{i,\lt t};\mathcal{R})}
+\hat{A}_{i,t},
+\mathrm{clip}\left(
+\frac{\pi_{\theta}(y_{i,t}\mid x,y_{i,\lt t};\mathcal{R})}
+{\pi_{\mathrm{old}}(y_{i,t}\mid x,y_{i,\lt t};\mathcal{R})},
+1-\epsilon,1+\epsilon
+\right)\hat{A}_{i,t}
+\right)
+-\beta\mathbb{D}_{KL}
+\left[\pi_{\theta}\Vert\pi_{\mathrm{ref}}\right]
+\right]
+```
+<br>
+PPO에서 몇가지가 수정 및 추가된 수식임.<br>
+먼저 얘는 여러개의 답변을 만들고 그걸 평균내서 보상으로 씀. 즉 그룹이라는 개념이 추가로 생김.<br>
+따라서 1/G로 나눠주고 그룹 내에 애들을 더해주는 시그마 수식이 추가된거고, <br>
+A가 뜻하는건 같음. Advantage estimate한 값인데 PPO는 GAE로 compute해줬다면, 얘는 평균,표준편차 등으로 계산해줌.<br>
+즉 compute방식이 달라진 A라는게 차이점임<br>
+마지막으로 KL divergence라는게 생김. 즉 발산임<br>
+PPO는 클리핑으로 기존 생성확률 비율값과 1에서 엡실론 빼고 더한것중 하나 골라줬다면, <br>
+GRPO는 동시에 클리핑해준 최종 값에다가 KL 분산값을 빼줌으로써 좀더 안정성을 챙김.<br>
+따라서 좋은 보상을 받았더라도 초기모델과 너무 분산값이 크면 그만큼 빼줌으로써 너무 가중치변화가 크게 안일어나도록 해주는거임<br>
+참고로 베타(B)값을 KL앞에 곱해줌으로써 정도조정 가능하게 해놓음. 엡실론과 같은 하이퍼파라미터. <br>
+마지막으로 KL 분산 구할때도 retrieved token masking적용 되서 계산된다는점.<br>
+
+### Generation with Multi-turn Search Engine Calling
+
+
+
+
+
+
 
 
 
