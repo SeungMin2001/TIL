@@ -123,7 +123,25 @@ GRPO는 동시에 클리핑해준 최종 값에다가 KL 분산값을 빼줌으�
 
 ### Generation with Multi-turn Search Engine Calling
 
+in this section, rollout process에 대해 설명한다함.<br>
+llm이 alternates between text gen end 외부 검색 쿼리 하는 반복적인 프레임워크를 따른다.<br>
+(alternates between A end B => 번갈아가면서 요런뜻)<br>
+그리고 시스템 지침으로 "search /search" 이런식으로 캡슐화 해준다. 언제? 외부 서치가 필요할떄.<br>
+그 다음 검색기로 찾은 정보는 information /information 이렇게 캡슐화되서 롤아웃 시퀀스에 들어오게된다.<br>
+그리고 이러한 과정은 iteratively continue 하는데 종료조건이 있음. 종료조건은 크게 2가지<br>
+첫번째는 answer /answer 만났을때임. 두번째는 maximum number of action 가 되었을때임.<br>
+이러한 내용을 담은 전체 알고리즘은 다른 페이지에 저장해놨다함.<br>
+즉 롤아웃에서 최대 행동 수를 정해놓고 그 행동수에 도달했을때 종료, 또는 answer가 나왔을때 종료. 이런 로직인듯<br>
 
+```math
+y \sim \pi_{\theta}(\cdot \mid x;\mathcal{R})
+= \pi_{\theta}(\cdot \mid x) \bigotimes \mathcal{R}
+```
+<br>
+따라서 이 수식중 좌항은 파이세타 모델이 x와 검색기가 상호작용하면서 돌아가는 확률분포 식인거고,<br>
+우항에 식도 같은 의미인데 저 텐서곱 기호가 상호작용을 나타내는걸로 쓰인거구만. 텐서곱으로 쓰인게 아니라.<br>
+
+### Training Template
 
 
 
