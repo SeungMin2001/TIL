@@ -142,6 +142,13 @@ y \sim \pi_{\theta}(\cdot \mid x;\mathcal{R})
 우항에 식도 같은 의미인데 저 텐서곱 기호가 상호작용을 나타내는걸로 쓰인거구만. 텐서곱으로 쓰인게 아니라.<br>
 
 ### Training Template
+이 연구에서는 템플릿을 하나 만들었는데, 이 템플릿의 역할을 아래와 같이 설명함.<br>
+template that directs the initial LLM to follow 우리의 미리지정한 지침, 이거랑<br>
+모델의 아웃풋을 3단계로 structures했는데, first 추론과정, then 서치엔진 호출기능, finally 로 answer.<br>
+그리고 제약조건을 structure format으로 제한하고, 특정 내용 편향 피하고, 관찰가능한, 편향없게 보장해준다 라고 함<br>
+약간 복잡한데 쉽게말하면 걍 skill임. skill.md 요런거랑 비슷하게 롤아웃에 잘 저장될수 있도록 태그쓰게하고 이런거 첨에 말해주는 용도인듯<br>
+
+
 
 
 
