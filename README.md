@@ -5,4 +5,4 @@
 
 ---------------------------------------------
 
-현재진행중: [read the Search-R1 paper](./study_paper/Search-R1.md)
+현재진행중: [read the RAG-RL paper](./study_paper/RAG-RL.md)
