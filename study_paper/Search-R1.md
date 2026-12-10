@@ -148,6 +148,18 @@ template that directs the initial LLM to follow 우리의 미리지정한 지침
 그리고 제약조건을 structure format으로 제한하고, 특정 내용 편향 피하고, 관찰가능한, 편향없게 보장해준다 라고 함<br>
 약간 복잡한데 쉽게말하면 걍 skill임. skill.md 요런거랑 비슷하게 롤아웃에 잘 저장될수 있도록 태그쓰게하고 이런거 첨에 말해주는 용도인듯<br>
 
+
+### Algorithm 1. LLM Response Rollout with Multi-Turn Search Engine Calls
+
+<p align="center">
+  <img src="./assets/algorithm1-search-r1.png" width="100%">
+</p>
+
+<p align="center">
+  Source: Search-R1 (Jin et al., 2025)
+</p>
+
+
 ### Reward Modeling
 여기서 제시하는 보상함수는 결과기반이고 또 규칙기반임. EM이라고 부르는데 이는 exact matching임<br>
 
