@@ -152,7 +152,7 @@ template that directs the initial LLM to follow 우리의 미리지정한 지침
 ### Algorithm 1. LLM Response Rollout with Multi-Turn Search Engine Calls
 
 <p align="center">
-  <img src="./assets/algorithm1-search-r1.png" width="100%">
+  <img src="./assets/algorithm1-search-R1.png" width="100%">
 </p>
 
 <p align="center">
