@@ -151,14 +151,11 @@ template that directs the initial LLM to follow 우리의 미리지정한 지침
 
 ### Algorithm 1. LLM Response Rollout with Multi-Turn Search Engine Calls
 
+Generation with Multi-turn Search Engine Calling, 이 단원에서 나온 algorithm에 대한 사진<br>
 <p align="center">
-  <img src="./assets/algorithm1-search-R1.png" width="100%">
+  <img src="https://github.com/SeungMin2001/TIL/blob/main/study_paper/assets/study_paper/assets/algorithm1-search-R1.png?raw=true" width="50%">
 </p>
-
-<p align="center">
-  Source: Search-R1 (Jin et al., 2025)
-</p>
-
+<br>
 
 ### Reward Modeling
 여기서 제시하는 보상함수는 결과기반이고 또 규칙기반임. EM이라고 부르는데 이는 exact matching임<br>
